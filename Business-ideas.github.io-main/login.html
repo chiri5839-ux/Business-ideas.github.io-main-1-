@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth Page</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .input-box {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .input-box i {
+      margin-right: 10px;
+    }
+
+    .input-box input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00AEEF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #0089c1;
+    }
+
+    p {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    a {
+      color: #00AEEF;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Login View -->
+    <div id="loginView" class="view active">
+      <h2>Login</h2>
+      <div class="input-box">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+      </div>
+      <div class="input-box">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+      </div>
+      <button onclick="login()">Login</button>
+      <div id="loginError" style="color: red; text-align: center; margin-top: 10px;"></div>
+      <p>Don't have an account? <a onclick="switchView('signupView')">Sign Up</a></p>
+      <p><a onclick="switchView('forgotView')">Forgot Password?</a></p>
+    
+    </div>
+
+    <!-- Signup View -->
+    <div id="signupView" class="view">
+      <h2>Create Account</h2>
+      <div class="input-box">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="signupEmail" placeholder="Email" required>
+      </div>
+      <div class="input-box">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+      </div>
+      <button onclick="signup()">Sign Up</button>
+      <p>Already have an account? <a onclick="switchView('loginView')">Login</a></p>
+    </div>
+
+    <!-- Forgot Password View -->
+    <div id="forgotView" class="view">
+      <h2>Reset Password</h2>
+      <div class="input-box">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="forgotEmail" placeholder="Enter your email" required>
+      </div>
+      <button onclick="forgotPassword()">Send Reset Email</button>
+      <p><a onclick="switchView('loginView')">Back to Login</a></p>
+    </div>
+  </div>
+
+  <script src="https://kit.fontawesome.com/2d46731d50.js" crossorigin="anonymous"></script>
+  <script>
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBMS_OM7yPPvSNQTN1ad67qE947M3WQ7yM",
+      authDomain: "english-attendance-site.firebaseapp.com",
+      projectId: "english-attendance-site",
+      storageBucket: "english-attendance-site.appspot.com",
+      messagingSenderId: "1051428565320",
+      appId: "1:1051428565320:web:a7300ed9f9175a1bde037d",
+      measurementId: "G-HKCXTZT0CJ"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+    }
+
+    // Modified login function to clear and display error messages in the loginError div
+    function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+  const errorBox = document.getElementById("loginError");
+  errorBox.style.color = "blue";
+  errorBox.textContent = ""; // Clear old messages
+
+  if (!email || !password) {
+    errorBox.style.color = "red";
+    errorBox.textContent = "⚠️ Please enter both email and password.";
+    return;
+  }
+
+  // Show logging in message
+  errorBox.textContent = "🔄 Logging in...";
+
+  firebase.auth().signInWithEmailAndPassword(email, password)
+    .then(() => {
+      errorBox.textContent = ""; // Clear message before redirect
+      alert("✅ Login Successful!");
+
+      const username = email.split("@")[0];
+      localStorage.setItem("loggedIn", "true");
+      localStorage.setItem("username", username);
+      localStorage.setItem("subscribed", "false");
+      localStorage.setItem("subscriptionExpiry", Date.now() + 3 * 60 * 1000);
+      localStorage.setItem("loginTime", Date.now().toString());
+
+      window.location.href = "index.html";
+    })
+    .catch(() => {
+      errorBox.style.color = "red";
+      errorBox.textContent = "⚠️ Login Failed. Please try again. By entering your correct Email/Password. ";
+    });
+}
+
+    // Load view from query string
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get("view");
+
+      if (view === "signup") switchView("signupView");
+      else if (view === "forgot") switchView("forgotView");
+      else switchView("loginView");
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Entrepreneur - Home</title>
+  <script src="https://kit.fontawesome.com/2d46731d50.js" crossorigin="anonymous"></script>
+  <style>
+   /* Existing styles */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+header {
+  background-color: #333;
+  color: white;
+  padding: 1rem 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+h1 {
+  margin: 0;
+}
+
+.open-btn {
+  font-size: 20px;
+  cursor: pointer;
+  background-color: transparent;
+  color: white;
+  border: none;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background-color: #1e40af;
+  padding: 0.5rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+#user {
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+
+#userMenu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 60px;
+  background: white;
+  color: black;
+  padding: 10px;
+  border-radius: 5px;
+  z-index: 2000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+}
+
+#userMenu a {
+  display: block;
+  margin: 5px 0;
+  color: #333;
+  text-decoration: none;
+}
+
+#userMenu a:hover {
+  text-decoration: underline;
+}
+
+#userMenu strong {
+  display: block;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+
+/* Menu styles */
+.menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #1e1e1e;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 1000;
+}
+
+.menu a {
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
+  display: block;
+}
+
+.menu a:hover {
+  background-color: #575757;
+}
+
+#menuBack {
+  color: white;
+  font-size: 24px;
+  padding: 10px 20px;
+  display: none;
+  top: 15px;
+  cursor: pointer;
+  position: absolute;
+  z-index: 1001;
+}
+
+#menu.open #menuBack {
+  display: block;
+}
+
+/* Container for content */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem;
+}
+
+/* Main heading */
+main h2 {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Grid layout for cards (two per row) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  padding: 1rem;
+  justify-items: center;
+}
+
+/* Individual card styling */
+.card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin-top: 1rem;
+}
+
+.card p {
+  text-align: left;
+  font-size: 16px;
+}
+
+.dairy {
+  margin-top: 1rem;
+  display: inline-block;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dairy:hover {
+  text-decoration: underline;
+}
+
+/* Footer styles */
+.footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 1rem 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  width: 100%;
+  position: relative;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+}
+
+.footer a {
+  color: #ff9800;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: #ff5722;
+}
+
+  .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0 20px;
+    flex: 1;
+    max-width: auto;
+  }
+
+  .search-container input {
+    width: 100%;
+    padding: 8px 45px 8px 15px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: border 0.3s ease;
+  }
+
+  .search-container input:focus {
+    border-color: #007bff;
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 15px;
+    color: #888;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  /* Working in Progress Banner */
+  .work-in-progress {
+      background-color: #ff9800;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      font-size: 16px;
+    }
+
+    .work-in-progress p {
+      margin: 0;
+    }
+
+    .work-in-progress a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+/* Media queries for responsive layout */
+@media (max-width: 770px) {
+  .grid {
+    grid-template-columns: 1fr; /* Stack cards vertically on smaller screens */
+  }
+  .search-container {
+      margin: 10px 0;
+      width: 100%;
+    }
+    .work-in-progress {
+        font-size: 14px;
+      }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <button class="open-btn" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+    <h1>Entrepreneur</h1>
+    <div>
+      <a id="user"><i class="fa-solid fa-user"></i></a>
+      <div id="userMenu"></div>
+    </div>
+  </header>
+
+  <div id="menu" class="menu">
+    <a id="menuBack" class="close-btn"><i class="fa-solid fa-xmark"></i></a>
+    <a id="#" href="notification.html">Guides</a>
+    <a id="#" href="notification.html">Success Stories</a>
+    <a id="#" href="notification.html">FAQ</a>
+    <a id="#" href="notification.html">Feedback</a>
+    <a id="#" href="notification.html">Contact Us</a>
+    <a id="logoutBtn" href=""></a>
+  </div>
+
+  <div class="container">
+    <main>
+      <h2>"Success🚀 usually comes to those who are too busy to be looking for it 💼🔥"</h2>
+    </main>
+
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search business ideas...">
+      <span class="search-icon" onclick="handleSearch()">🔍</span>
+    </div>
+
+    <div class="grid">
+      <!-- Card 1 -->
+      <div class="card">
+        <img src="DF.png" alt="Dairy Farm Image" />
+        <h3>Dairy Farming</h3>
+        <p>Dairy farming is the practice of breeding and raising cows, buffaloes, or goats for milk production. It involves feeding, milking, and caring for the animals to ensure high-quality milk. Modern dairy farms often use automated systems for efficiency and hygiene. Milk from dairy farms is processed into various products like cheese, butter, and yogurt.</p>
+        <a href="DairyFarming.html" class="dairy">Read More...</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <img src="HF.png" alt="Home Food Business Image" />
+        <h3>Home Food Business</h3>
+        <p>Turn your love for cooking into a business! 🍲 Start a home-based food venture with low investment and high returns. Serve happiness, one meal at a time. 💼✨ Your kitchen could be the start of something big!</p>
+        <a href="homefood.html" class="dairy">Read More...</a>
+      </div>
+    </div>
+
+    <div class="grid">
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="art.png" alt="Craft and Art Business Image" />
+      <h3>Custom Art & Crafts Business</h3>
+      <p>"Transform your creativity into a thriving business! 🎨✨ Start a custom art & craft venture with low investment and high returns. From unique handmade products to personalized gifts, there’s a market for every artistic creation. Build your brand, attract customers, and grow your passion into profit! 🖌️💼"</p>
+      <a href="customArt.html" class="dairy">Read More...</a>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <img src="MF.png" alt="Mushroom Farming Business Image" />
+      <h3>Mushroom Farming Business</h3>
+      <p>"🍄 Mushroom farming is a sustainable and profitable way to grow edible and medicinal fungi under controlled conditions. 🌱 It needs little space, low investment, and gives quick returns—perfect for beginners! 🌾 Popular types include oyster, button, and shiitake mushrooms, grown on straw or compost. 💧 With rising health awareness and demand, it's a smart agri-business idea! 📈"</p>
+      <a href="mushroom.html" class="dairy">Read More...</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Card 5-->
+  <div class="card">
+    <img src="truck.jpg" alt=" Logistics & Transportation Fleet Business Guide image" />
+    <h3> Logistics & Transportation Fleet Business</h3>
+    <p>Starting a logistics and transport fleet business is a smart move in today's fast-paced delivery world! 📦 It involves managing trucks, vans, or bikes to move goods for e-commerce, retail, or manufacturing sectors. 🏭 With rising demand, good planning and tech use can lead to solid profits. 💰 It's scalable, and once set up right, it can grow into a highly reliable income source. 📈</p>
+    <a href="transport.html" class="dairy">Read more...</a>
+  </div>
+
+  <!-- Card 6-->
+  <div class="card">
+    <img src="tution.webp" alt="Tution classes Business Guide Image" />
+    <h3>Tuition or Skill Classes Business</h3>
+    <P>The Tuition or Skill Classes business is a great way to share your knowledge and expertise 📚. Whether it's academic subjects, languages, or practical skills like coding or art 🎨, there is always demand for personalized learning. With minimal investment 💸 and flexible scheduling 🕒, it offers an opportunity for steady income and the chance to help others grow!</P>
+    <a href="tution.html" class="dairy">Read more...</a>
+  </div>
+  </div>
+
+  <div class="grid">
+    <!-- Card 7-->
+     <div class="card">
+     <img src="event.jpg" alt="Event Planning Business Guide Image"/>
+     <h3>Event PLanning for College Fests / Birthday / Local Events</h3>
+     <p>Event planning is a creative and rewarding business that revolves around organizing events for individuals, companies, and organizations. Whether it’s weddings, birthdays, or corporate gatherings, this business allows you to turn visions into reality 🎉✨. With a low startup cost and high demand for unique experiences, it's perfect for passionate organizers. As an event planner, you can build a brand that resonates with your clients, helping them create unforgettable memories 🎈💼. Ready to start turning dreams into reality? Let’s dive in! 🌟</p>
+      <a href="even.html" class="dairy">Read more...</a>   
+    </div>
+
+      <!-- Card 8 -->
+       <div class="card">
+        <img src="gift.jpeg" alt="Customized Stationery & Gift Business Guide Image"/>
+        <h3>Customized Stationery & Gifts Business </h3>
+        <p>🎁✨ **Customized Stationery & Gifts Business** is all about turning ordinary items into unique, personalized treasures. From custom notebooks 📒 and mugs ☕ to name-engraved pens 🖊️ and gift hampers 🎀, this business blends creativity with meaningful gifting. Perfect for birthdays, weddings, and corporate events – it's a heartfelt venture with high demand and low startup cost! 💡</p>
+        <a href="customgift.html" class="dairy">Read more...</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Card 9 -->
+       <div class="card">
+        <img src="henfarm.jpg" alt="Poultry Farming Business Guide Image"/>
+        <h3>Poultry Farming Business</h3>
+        <p>🐔 **Poultry Farming Business** is a profitable venture that involves raising chickens for meat 🍗 or eggs 🥚. With increasing demand for protein-rich food, it's a great business for rural or semi-urban areas. ✅ Low investment, quick returns, and government support make it ideal for beginners. A well-managed poultry farm can become a steady source of income 💰!</p>
+        <a href="poultry.html" class="dairy">Read more...</a>
+       </div>
+
+       <!-- Card 10 -->
+        <div class="card">
+          <img src="goats.jpg" alt="Goat Farming Business Guide Image"/>
+          <h3>Goat Farming Business</h3>
+          <p>🐐 **Goat Farming Business** is a low-investment, high-return venture ideal for rural and semi-urban areas. It's great for meat, milk, and manure production. 📈 With proper care, feeding, and shelter, it can generate consistent income. 💼 Suitable for beginners aiming for long-term growth in agriculture! 🌿</p>
+          <a href="goat.html" class="dairy">Read more...</a>
+        </div>
+    </div>
+
+    <div class="grid">
+      <!-- Card 11 -->
+       <div class="card">
+        <img src="sheep.jpg" alt="Sheep Farming Business Guide Image"/>
+        <h3>Sheep Farming Business</h3>
+        <p>🐑 **Sheep farming** is a profitable and low-maintenance livestock business that provides income through meat, wool, and manure. It's ideal for rural areas and requires less investment compared to other animal farming. With proper care, breeding, and feeding, it offers consistent returns and long-term sustainability. 🌿💰</p>
+        <a href="sheep.html" class="dairy">Read more...</a>
+       </div>
+
+       <!-- Card 12 -->
+      <div class="card">
+        <img src="car.webp" alt="Company Car OwnerShip Business Guide Image"/>
+        <h3>Company Car Ownership Business</h3>
+        <p>🚗💼 **Company Car Ownership Business** is a profitable model where you own a fleet of cars and lease them to companies, employees, or for ride-sharing platforms like Ola/Uber.  
+          It offers steady monthly income, tax benefits, and long-term business potential.  
+          Perfect for entrepreneurs aiming for consistent cash flow with manageable operations.  
+          📈 Ideal for scaling with low upfront manpower needs!</p>
+        <a href="car.html" class="dairy">Read more...</a>
+       </div>
+    </div>
+
+    <!-- Working in Progress Banner -->
+  <div class="work-in-progress">
+    <p>🚧 This site is a work in progress! More exciting features and content will be added soon. Stay tuned! 🚀</p>
+  </div>
+  
+  <footer class="footer">
+    <div >
+      &copy; 2025 <strong>Entrepreneur Platform</strong>
+    </div>
+
+    <div>
+      Contributed by: <strong>Prajwal, Navaneeth, Gowtham</strong>
+    </div>
+
+    <div>
+      📧 For any issues, contact us at: 
+      <a href="mailto:support2025@gmail.com?subject=Issue%20with%20Platform&body=Hi%20Team%2C%0A%0AI%20am%20facing%20an%20issue%20with%20the%20Entrepreneur%20platform.%20Here%20are%20the%20details%3A%0A.">support2025@gmail.com</a>
+    </div>  
+  <div>
+    📱 WhatsApp Contact: 
+    <a href="https://wa.me/6363197405?text=Hello%20Prajwal%2C%20I%20have%20an%20issue%20regarding%20your%20platform." target="_blank">
+      Contact on WhatsApp
+    </a>
+  </div>
+  </footer>
+
+  <script>
+    function goToLogin(view) {
+      window.location.href = `login.html?view=${view}`;
+    }
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      const menu = document.getElementById("menu");
+      menu.style.width = "250px";
+      menu.classList.add("open");
+    });
+
+    document.getElementById("menuBack").addEventListener("click", () => {
+      const menu = document.getElementById("menu");
+      menu.style.width = "0";
+      menu.classList.remove("open");
+    });
+
+    document.getElementById("user").addEventListener("click", () => {
+      const menu = document.getElementById("userMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.clear();
+      alert("👋 You have been logged out.");
+      window.location.href = "login.html";
+    });
+
+    function isSubscribedActive() {
+      const subscribed = localStorage.getItem("subscribed") === "true";
+      const expiry = parseInt(localStorage.getItem("subscriptionExpiry") || "0");
+      return subscribed && Date.now() < expiry;
+    }
+
+    const loggedIn = localStorage.getItem("loggedIn") === "true";
+    const username = localStorage.getItem("username");
+    const userMenu = document.getElementById("userMenu");
+
+    if (loggedIn) {
+      userMenu.innerHTML = ` 
+        <strong>👤 ${username || 'User'}</strong>
+        <a href="profile.html">👤 Profile</a>
+        <a id="logoutBtn2" href="#">🚪 Logout</a>
+      `;
+
+      document.getElementById("logoutBtn2").addEventListener("click", () => {
+        localStorage.clear();
+        alert("👋 You have been logged out.");
+        window.location.href = "login.html";
+      });
+
+      setTimeout(() => {
+        if (!isSubscribedActive()) {
+          if (!sessionStorage.getItem("subAlertShown")) {
+            alert("⚠️ Your trial has ended. Please subscribe to continue using the platform.");
+            sessionStorage.setItem("subAlertShown", "true");
+            window.location.href = "subscription.html";
+          }
+        }
+      }, 60000);
+    } else {
+      userMenu.innerHTML = ` 
+        <a onclick="goToLogin('login')">Login</a>
+        <a onclick="goToLogin('signup')">Create Account</a>
+      `;
+
+      setTimeout(() => {
+        alert("🚫 Demo expired. Please log in or create an account to continue.");
+        window.location.href = "login.html?view=login";
+      }, 30000);
+    }
+     // Toggle side menu
+     const menu = document.getElementById("menu");
+    const menuToggle = document.getElementById("menuToggle");
+    const menuBack = document.getElementById("menuBack");
+
+    menuToggle.addEventListener("click", () => {
+      menu.style.width = "250px";
+    });
+
+    menuBack.addEventListener("click", () => {
+      menu.style.width = "0";
+    });
+
+     // Close userMenu if clicked outside
+     window.addEventListener("click", function (e) {
+      if (!userBtn.contains(e.target) && !userMenu.contains(e.target)) {
+        userMenu.style.display = "none";
+      }
+    });
+
+     // Handle search function
+     function handleSearch() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(query) ? "block" : "none";
+      });
+    }
+
+    // Dismiss the working in progress banner when clicked
+    document.querySelector('.work-in-progress').addEventListener('click', function() {
+      this.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
